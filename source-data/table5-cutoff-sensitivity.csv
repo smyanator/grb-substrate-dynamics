@@ -1,0 +1,4 @@
+cutoff_A,contacting_residues,spearman_rho,p
+4.0,18,-0.386,1.9e-09
+4.5,20,-0.382,2.9e-09
+5.0,21,-0.388,1.5e-09

@@ -1,0 +1,5 @@
+replicate,bound_A,free_A,free_minus_bound_A,peptide_rmsd_A,block_sem_bound_A,block_sem_free_A,n_blocks
+1,1.084,1.504,+0.420,1.12,0.016,0.016,18
+2,1.256,1.106,-0.150,2.20,0.033,0.010,18
+3,1.343,1.356,+0.013,2.35,0.041,0.059,18
+mean,1.228,1.322,+0.094 (SEM 0.169),,,,

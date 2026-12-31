@@ -1,0 +1,23 @@
+{
+ "water": "tip3p",
+ "atoms": 31839,
+ "waters": 9391,
+ "na": 0,
+ "cl": 14,
+ "density": 1017.32,
+ "contacts_nm": {
+  "NME N ... SER195 OG": [
+   0.22544,
+   0.34518,
+   0.33031
+  ],
+  "ligand Asp P1 ... ARG226": [
+   0.45544,
+   0.37953,
+   0.4094
+  ]
+ },
+ "tpr_md5": "b2174f5242053208b440989af747fe97",
+ "checks_passed": 9,
+ "checks_total": 9
+}

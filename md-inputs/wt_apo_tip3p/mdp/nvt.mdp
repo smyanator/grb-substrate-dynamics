@@ -1,0 +1,27 @@
+; NVT equilibration, 0 -> 310 K — VSR proposal parameters
+integrator          = md
+dt                  = 0.002
+nsteps              = 50000          ; 100 ps
+continuation        = no
+gen_vel             = yes
+gen_temp            = 310
+gen_seed            = -1
+define              = -DPOSRES
+constraint_algorithm = lincs
+constraints         = h-bonds
+lincs_iter          = 1
+lincs_order         = 4
+cutoff-scheme       = Verlet
+nstlist             = 10
+rcoulomb            = 1.0
+rvdw                = 1.0
+coulombtype         = PME
+pme_order           = 4
+fourierspacing      = 0.16
+tcoupl              = V-rescale
+tc-grps             = Protein Non-Protein
+tau_t               = 0.1 0.1
+ref_t               = 310 310        ; PROPOSAL: 310 K, not 300 K
+pcoupl              = no
+pbc                 = xyz
+DispCorr            = EnerPres

@@ -1,0 +1,42 @@
+; PRODUCTION mdp for the GrB campaign. Physics is identical to the benchmark mdp.
+; make_tpr.sh overwrites four lines in this file: nsteps, gen_seed, dt, mass-repartition-factor.
+; Do not edit anything else unless every system and every replicate gets the same edit.
+integrator          = md
+dt                  = 0.002
+nsteps              = 250000000
+mass-repartition-factor = 1
+continuation        = no             ; fresh velocities, so this replicate is independent
+gen_vel             = yes
+gen_temp            = 310
+gen_seed            = 52065
+constraint_algorithm = lincs
+constraints         = h-bonds
+lincs_iter          = 1
+lincs_order         = 4
+cutoff-scheme       = Verlet
+nstlist             = 10
+rcoulomb            = 1.0
+rvdw                = 1.0
+coulombtype         = PME
+pme_order           = 4
+fourierspacing      = 0.16
+tcoupl              = V-rescale
+tc-grps             = Protein Non-Protein
+tau_t               = 0.1 0.1
+ref_t               = 310 310
+pcoupl              = Parrinello-Rahman
+pcoupltype          = isotropic
+tau_p               = 2.0
+ref_p               = 1.0
+compressibility     = 4.5e-5
+pbc                 = xyz
+DispCorr            = EnerPres
+; ---- output. Writing less often is free speed. 10 ps frames = 50,000 frames per 500 ns ----
+nstxout-compressed  = 5000           ; 10 ps per frame, solute only (see compressed-x-grps)
+compressed-x-grps   = Solute         ; the index group make_tpr.sh builds: protein + peptide, no water
+nstenergy           = 5000           ; 10 ps
+nstlog              = 5000           ; 10 ps
+nstcalcenergy       = 100
+nstxout             = 0              ; no uncompressed coordinates
+nstvout             = 0              ; no velocities (the checkpoint carries them)
+nstfout             = 0              ; no forces
